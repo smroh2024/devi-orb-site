@@ -53,6 +53,10 @@ p { margin: 0; max-width: 62ch; }
 .bar nav a:focus-visible, .modes button:focus-visible, .dl a:focus-visible { outline: 2px solid var(--mint); outline-offset: 3px; }
 
 /* hero */
+.ca { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0 0 40px; padding: 14px 18px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); font-size: 14px; }
+.ca .k { font-family: var(--display); font-size: 11px; letter-spacing: .16em; color: var(--mint); }
+.ca .v { color: var(--muted); }
+.ca .n { flex-basis: 100%; font-size: 12px; color: var(--muted); }
 .hero { display: grid; grid-template-columns: 1.1fr .9fr; gap: 24px; align-items: center; padding: 32px 0 56px; }
 .eyebrow { font-family: var(--display); font-size: 12px; letter-spacing: .18em; color: var(--mint); margin-bottom: 18px; }
 .hero h1 { font-size: clamp(40px, 7vw, 76px); letter-spacing: -.01em; }
@@ -211,6 +215,12 @@ footer .tm { margin-top: 10px; font-family: var(--display); font-size: 11px; let
         </div>
       </div>
     </div>
+
+<div class="ca" id="contract">
+  <span class="k">OFFICIAL CONTRACT</span>
+  <span class="v" id="caVal">Revealed at launch</span>
+  <span class="n">The only official address will appear here. Anything else is not us.</span>
+</div>
 
     <section id="character">
       <div class="label">CHARACTER</div>
