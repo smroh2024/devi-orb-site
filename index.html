@@ -138,9 +138,36 @@ footer .tm { margin-top: 10px; font-family: var(--display); font-size: 11px; let
   .orb { animation: none; }
   .orb, .form-panel img, .chip { transition: none; }
 }
+
+/* ---- Floating background orb ---- */
+.wrap { position: relative; z-index: 1; }
+.bgfx { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.bgfx .layer { position: absolute; will-change: transform; }
+.bgfx .ghost {
+  width: 100%; aspect-ratio: 1; display: none;
+  background: linear-gradient(135deg, var(--mint), var(--violet));
+  -webkit-mask-size: contain; mask-size: contain;
+  -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  -webkit-mask-position: center; mask-position: center;
+}
+.bgfx .lines { -webkit-mask-image: url(orb-lines.png); mask-image: url(orb-lines.png); }
+
+/* C: contour line-art with a soft pulse */
+.bgfx .c { display: block; }
+.bgfx .lc { right: 1vw; bottom: 2vh; width: min(78vmin, 640px); }
+.bgfx .c { opacity: .16; filter: drop-shadow(0 0 14px rgba(139,92,255,.55)); animation: floatC 10s ease-in-out infinite, pulseC 6s ease-in-out infinite, hueC 32s linear infinite; }
+@keyframes floatC { 0%,100% { transform: translateY(0) rotate(1deg); } 50% { transform: translateY(-22px) rotate(-1.5deg); } }
+@keyframes pulseC { 0%,100% { opacity: .11; } 50% { opacity: .2; } }
+@keyframes hueC { to { filter: drop-shadow(0 0 14px rgba(139,92,255,.55)) hue-rotate(360deg); } }
+
+@media (prefers-reduced-motion: reduce) { .bgfx .ghost { animation: none !important; } }
 </style>
 </head>
 <body>
+<div class="bgfx" aria-hidden="true">
+  <div class="layer lc" data-speed="-0.03"><div class="ghost lines c"></div></div>
+</div>
+
 <div class="wrap">
   <header class="bar">
     <div class="brand"><i aria-hidden="true"><b></b><b></b><b></b><b></b></i>DEVINU</div>
@@ -303,6 +330,24 @@ footer .tm { margin-top: 10px; font-family: var(--display); font-size: 11px; let
       hero.style.filter = 'hue-rotate(' + angle + 'deg) saturate(1.1)';
       chips.forEach(function (c, n) { c.classList.toggle('on', n === i % 4); });
     }, 1700);
+  }
+})();
+</script>
+<script>
+(function () {
+  /* gentle parallax so the orb drifts a little while the page scrolls */
+  var layers = document.querySelectorAll('.bgfx .layer');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce) {
+    var ticking = false;
+    window.addEventListener('scroll', function () {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(function () {
+        var y = window.scrollY || 0;
+        layers.forEach(function (l) { l.style.transform = 'translate3d(0,' + (y * parseFloat(l.dataset.speed)).toFixed(1) + 'px,0)'; });
+        ticking = false;
+      });
+    }, { passive: true });
   }
 })();
 </script>
