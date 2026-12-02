@@ -103,6 +103,18 @@ section h2 { font-size: clamp(26px, 4vw, 38px); margin-bottom: 20px; }
 .form-panel p { color: var(--muted); }
 .hint { margin-top: 14px; font-size: 13px; color: var(--muted); }
 
+
+/* game */
+.game-lead { font-size: 18px; max-width: 58ch; }
+.shots { margin-top: 28px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.shot { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
+.shot .no { font-family: var(--display); font-size: 12px; color: var(--violet); letter-spacing: .12em; }
+.shot h3 { font-size: 17px; margin: 6px 0 6px; }
+.shot p { font-size: 14px; color: var(--muted); line-height: 1.6; }
+.game-tags { margin-top: 22px; display: flex; flex-wrap: wrap; gap: 8px; }
+.game-tags span { font-size: 12px; border: 1px solid var(--line); border-radius: 999px; padding: 3px 12px; color: var(--muted); }
+@media (max-width: 760px) { .shots { grid-template-columns: 1fr; } }
+
 /* roadmap */
 .road { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .step { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px; }
@@ -175,6 +187,7 @@ footer .tm { margin-top: 10px; font-family: var(--display); font-size: 11px; let
       <a href="#character">Character</a>
       <a href="#voice">Voice</a>
       <a href="#forms">Forms</a>
+      <a href="#game">Game</a>
       <a href="#roadmap">Roadmap</a>
     </nav>
   </header>
@@ -247,6 +260,31 @@ footer .tm { margin-top: 10px; font-family: var(--display); font-size: 11px; let
           <p class="hint">The color shift is a preview. Dedicated artwork for each mode is planned.</p>
         </div>
       </div>
+    </section>
+
+    <section id="game">
+      <div class="label">GAME</div>
+      <h2>Eat knowledge. Grow wiser.</h2>
+      <p class="game-lead">A simple arcade game starring DEVI-ORB. Float through space, eat glowing knowledge items and grow stronger, push off the pests in your way, and face the villain boss guarding the ultimate knowledge.</p>
+      <div class="shots">
+        <div class="shot">
+          <div class="no">STAGE 1</div>
+          <h3>Collect knowledge</h3>
+          <p>Books, ideas and formulas float by. Each one DEVI-ORB eats fills the knowledge gauge.</p>
+        </div>
+        <div class="shot">
+          <div class="no">MID STAGES</div>
+          <h3>Beat the pests</h3>
+          <p>Noise monsters and fake-news bots swarm in. The wiser it gets, the bigger, brighter and stronger it grows.</p>
+        </div>
+        <div class="shot">
+          <div class="no">FINAL GATE</div>
+          <h3>Face the Fake King</h3>
+          <p>The last gate holds the ultimate knowledge, and the villain boss who wants to keep it.</p>
+        </div>
+      </div>
+      <div class="game-tags" aria-label="Game facts"><span>Arcade</span><span>Level up by eating knowledge</span><span>Boss fight at the end</span></div>
+      <p class="note">The game is still in the design stage and is not playable yet. Concept art will be shared later.</p>
     </section>
 
     <section id="roadmap">
